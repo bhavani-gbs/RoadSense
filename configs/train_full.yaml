@@ -1,0 +1,35 @@
+experiment:
+  name: full_multitask
+  output_dir: outputs
+  seed: 42
+  mixed_precision: bf16
+data:
+  config: configs/data_debug.yaml  # reuse paths; debug_subset will be ignored/removed
+  batch_size: 8
+  num_workers: 4
+  image_size: 640
+  cache_images: false
+model:
+  num_classes: 44  # 43 GTSDB sign classes + 1 pothole
+  authenticity_head_dim: 128
+  backbone: mobilenet_v3
+  pretrained: true
+optimizer:
+  type: adamw
+  lr: 0.00025
+  weight_decay: 0.01
+scheduler:
+  type: cosine
+  warmup_epochs: 1
+train:
+  epochs: 20
+  log_interval: 50
+  val_interval: 1
+  checkpoint_interval: 1
+  grad_clip_norm: 5.0
+checkpointing:
+  resume: true
+  best_metric: mAP
+logging:
+  csv_path: outputs/metrics/train_metrics_full.csv
+  enable_tensorboard: false

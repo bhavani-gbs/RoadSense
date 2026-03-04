@@ -1,0 +1,30 @@
+source: 0  # 0 for webcam, or path to video file
+weights: outputs/checkpoints/best.ckpt
+num_classes: 44
+auth_dim: 128
+device: cpu
+image_size: 640
+conf_thresh: 0.4
+auth_thresh: 0.6
+nms_thresh: 0.35
+tracker:
+  max_age: 8
+  iou_thresh: 0.3
+motion_thresh: 5.0
+alerts:
+  cooldown_frames: 15
+  min_duration_frames: 3
+  violation_window: 12
+logging:
+  save_video: false
+  output_path: outputs/qualitative/demo.mp4
+  stop_events_path: outputs/metrics/stop_events.csv
+stop_violation:
+  stop_sign_class_id: 14
+  conf_thresh: 0.55
+  auth_thresh: 0.65
+  confirm_frames: 2
+  min_stop_frames: 6
+  miss_tolerance_frames: 3
+  min_bbox_area: 1400
+  cooldown_frames: 30

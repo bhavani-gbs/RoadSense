@@ -1,0 +1,21 @@
+dataset:
+  gtsrb_kaggle: meowmeowmeowmeowmeow/gtsrb-german-traffic-sign
+  gtsdb_kaggle: safabouguezzi/german-traffic-sign-detection-benchmark-gtsdb
+  pothole_kaggle: atulyakumar98/pothole-detection-dataset
+  fake_seed: 13
+  output_root: data
+  debug_subset: null
+  use_gtsdb: true
+splits:
+  train: 0.7
+  val: 0.15
+  test: 0.15
+fake_signs:
+  max_per_real: 2
+  effects:
+    - print_noise
+    - color_shift
+    - geometric_warp
+    - sticker_overlay
+storage:
+  ensure_dirs: true

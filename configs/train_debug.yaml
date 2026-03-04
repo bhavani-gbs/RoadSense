@@ -1,0 +1,35 @@
+experiment:
+  name: debug_multitask
+  output_dir: outputs
+  seed: 42
+  mixed_precision: bf16
+data:
+  config: configs/data_debug.yaml
+  batch_size: 4
+  num_workers: 0  # set 2+ for faster training when multiprocessing is allowed
+  image_size: 640
+  cache_images: false
+model:
+  num_classes: 44  # 43 GTSDB sign classes + 1 pothole (see data/label_schema.py)
+  authenticity_head_dim: 128
+  backbone: mobilenet_v3
+  pretrained: true
+optimizer:
+  type: adamw
+  lr: 0.0005
+  weight_decay: 0.01
+scheduler:
+  type: cosine
+  warmup_epochs: 1
+train:
+  epochs: 2
+  log_interval: 20
+  val_interval: 1
+  checkpoint_interval: 1
+  grad_clip_norm: 5.0
+checkpointing:
+  resume: true
+  best_metric: mAP
+logging:
+  csv_path: outputs/metrics/train_metrics.csv
+  enable_tensorboard: false

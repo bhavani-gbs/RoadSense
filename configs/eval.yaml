@@ -1,0 +1,14 @@
+weights: outputs/checkpoints/best.ckpt
+num_classes: 44
+auth_dim: 128
+batch_size: 4
+num_workers: 0  # use 0 to avoid torch_shm_manager in restricted envs; set 2+ for speed
+image_size: 640
+metrics:
+  detection: [mAP, precision, recall]
+  authenticity: [AUROC, F1, ECE]
+  violation: [precision, recall, f1, alert_delay]
+robustness:
+  perturbations: [night, rain, blur, occlusion, fake]
+logging:
+  csv_path: outputs/metrics/eval_metrics.csv
